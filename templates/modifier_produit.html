@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier un produit - FALLOU GOLOBALE BUSNESS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f3ef;
+            padding: 25px 15px;
+            color: #222;
+        }
+
+        .conteneur {
+            max-width: 750px;
+            margin: 25px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .sous-titre {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #D6AD60;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .photo-actuelle {
+            margin-bottom: 20px;
+        }
+
+        .galerie-actuelle {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .galerie-actuelle img {
+            display: block;
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .information {
+            background: #fff8e9;
+            border-left: 4px solid #D6AD60;
+            padding: 13px;
+            margin-bottom: 22px;
+            color: #66502a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .photos-information {
+            color: #777;
+            font-size: 13px;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
+        .apercu-photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .apercu-photos img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            display: none;
+        }
+
+        .bouton {
+            width: 100%;
+            padding: 15px;
+            background: #D6AD60;
+            color: #111;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .bouton:hover {
+            background: #edc77d;
+        }
+
+        .retour {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            background: #fff0ed;
+            color: #a12b1d;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .conteneur {
+                padding: 22px 16px;
+            }
+
+            .galerie-actuelle img,
+            .apercu-photos img {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="conteneur">
+
+    <h1>MODIFIER UN PRODUIT</h1>
+
+    <p class="sous-titre">
+        FALLOU GOLOBALE BUSNESS
+    </p>
+
+    <div class="information">
+        Modifiez les informations de votre produit.
+        Vous pouvez conserver les photos actuelles ou les remplacer
+        par un maximum de 3 nouvelles photos.
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data" id="formProduit">
+
+        <label>Nom du produit *</label>
+        <input
+            type="text"
+            name="nom"
+            value="{{ produit.nom }}"
+            required
+        >
+
+        <label>Description</label>
+        <textarea name="description">{{ produit.description or '' }}</textarea>
+
+        <label>Catégorie *</label>
+        <select name="categorie" required>
+            {% for categorie in categories %}
+                <option
+                    value="{{ categorie }}"
+                    {% if produit.categorie == categorie %}selected{% endif %}
+                >
+                    {{ categorie }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Prix de vente (FCFA) *</label>
+        <input
+            type="number"
+            name="prix"
+            min="1"
+            value="{{ produit.prix }}"
+            required
+        >
+
+        <label>Stock disponible *</label>
+        <input
+            type="number"
+            name="stock"
+            min="0"
+            value="{{ produit.stock }}"
+            required
+        >
+
+        <label>Tailles disponibles</label>
+        <input
+            type="text"
+            name="tailles"
+            value="{{ produit.tailles or '' }}"
+            placeholder="S, M, L, XL"
+        >
+
+        <label>Couleurs disponibles</label>
+        <input
+            type="text"
+            name="couleurs"
+            value="{{ produit.couleurs or '' }}"
+            placeholder="Noir, blanc, rouge"
+        >
+
+        <label>Promotion (%)</label>
+        <input
+            type="number"
+            name="promotion"
+            min="0"
+            max="100"
+            value="{{ produit.promotion or 0 }}"
+        >
+
+        <div class="photo-actuelle">
+
+            <label>Photos actuelles</label>
+
+            <div class="galerie-actuelle">
+
+                {% if produit.image %}
+                    <img
+                        src="{{ url_for('static', filename=produit.image) }}"
+                        alt="{{ produit.nom }}"
+                    >
+                {% endif %}
+
+                {% if produit.image2 %}
+                    <img
+                        src="{{ url_for('static', filename=produit.image2) }}"
+                        alt="{{ produit.nom }}"
+                    >
+                {% endif %}
+
+                {% if produit.image3 %}
+                    <img
+                        src="{{ url_for('static', filename=produit.image3) }}"
+                        alt="{{ produit.nom }}"
+                    >
+                {% endif %}
+
+            </div>
+
+            {% if not produit.image and not produit.image2 and not produit.image3 %}
+                <p>Aucune photo enregistrée.</p>
+            {% endif %}
+
+        </div>
+
+        <label>Choisir de nouvelles photos (facultatif)</label>
+
+        <input
+            type="file"
+            name="images"
+            id="images"
+            accept=".jpg,.jpeg,.png,.webp"
+            multiple
+        >
+
+        <p class="photos-information">
+            Formats acceptés : JPG, JPEG, PNG et WEBP.
+            Maximum 3 photos.
+            Si tu ne sélectionnes aucune photo, les photos actuelles seront conservées.
+        </p>
+
+        <div class="apercu-photos">
+            <img id="photo1" alt="Nouvelle photo 1">
+            <img id="photo2" alt="Nouvelle photo 2">
+            <img id="photo3" alt="Nouvelle photo 3">
+        </div>
+
+        <button type="submit" class="bouton">
+            ENREGISTRER LES MODIFICATIONS
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('administration') }}" class="retour">
+        ← Retour au tableau de bord
+    </a>
+
+</div>
+
+<script>
+    const champPhotos = document.getElementById("images");
+    const formulaire = document.getElementById("formProduit");
+
+    const apercus = [
+        document.getElementById("photo1"),
+        document.getElementById("photo2"),
+        document.getElementById("photo3")
+    ];
+
+    champPhotos.addEventListener("change", function () {
+
+        const fichiers = Array.from(this.files);
+
+        apercus.forEach(photo => {
+            photo.src = "";
+            photo.style.display = "none";
+        });
+
+        if (fichiers.length > 3) {
+            alert("Tu peux sélectionner maximum 3 photos.");
+            this.value = "";
+            return;
+        }
+
+        for (let i = 0; i < fichiers.length; i++) {
+
+            const fichier = fichiers[i];
+
+            if (!["image/jpeg", "image/png", "image/webp"].includes(fichier.type)) {
+                alert("Format incorrect. Utilise JPG, PNG ou WEBP.");
+                this.value = "";
+                apercus.forEach(photo => photo.style.display = "none");
+                return;
+            }
+
+            const lecteur = new FileReader();
+
+            lecteur.onload = function (e) {
+                apercus[i].src = e.target.result;
+                apercus[i].style.display = "block";
+            };
+
+            lecteur.readAsDataURL(fichier);
+        }
+    });
+
+    formulaire.addEventListener("submit", function (e) {
+
+        if (champPhotos.files.length > 3) {
+            e.preventDefault();
+            alert("Maximum 3 photos autorisées.");
+        }
+
+    });
+</script>
+
+</body>
+</html>

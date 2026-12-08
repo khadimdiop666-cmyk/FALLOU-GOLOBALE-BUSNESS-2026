@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>Administration - FALLOU GOLOBALE BUSNESS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --noir: #080808;
+            --noir-card: #111111;
+            --or: #D6AD60;
+            --blanc: #ffffff;
+            --gris: #aaaaaa;
+            --rouge: #ff3b5c;
+            --vert: #00e676;
+            --bleu: #00b7ff;
+            --violet: #a855f7;
+            --rose: #ff35bd;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255,0,80,.08), transparent 30%),
+                radial-gradient(circle at 90% 20%, rgba(0,150,255,.09), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(150,0,255,.08), transparent 35%),
+                var(--noir);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ANIMATION RAINBOW */
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes lumiere {
+            0%, 100% {
+                box-shadow: 0 0 8px rgba(255,0,80,.15);
+            }
+            25% {
+                box-shadow: 0 0 15px rgba(0,150,255,.25);
+            }
+            50% {
+                box-shadow: 0 0 15px rgba(150,0,255,.25);
+            }
+            75% {
+                box-shadow: 0 0 15px rgba(0,255,130,.25);
+            }
+        }
+
+        @keyframes apparition {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BARRES RAINBOW */
+
+        .rainbow-bar {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(
+                90deg,
+                #ff1744,
+                #ff9100,
+                #ffee00,
+                #00e676,
+                #00b0ff,
+                #7c4dff,
+                #f500d4,
+                #ff1744
+            );
+            background-size: 300% 300%;
+            animation: rainbow 7s ease infinite;
+        }
+
+        /* HEADER */
+
+        header {
+            background: rgba(10,10,10,.96);
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #292929;
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            color: var(--or);
+            font-size: 21px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px rgba(214,173,96,.35);
+        }
+
+        .deconnexion {
+            color: white;
+            background: #171717;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid transparent;
+            background-image:
+                linear-gradient(#171717, #171717),
+                linear-gradient(90deg, #ff1744, #00b0ff, #a855f7, #00e676);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            transition: .3s;
+        }
+
+        .deconnexion:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(255,50,150,.35);
+        }
+
+        /* CONTENEUR */
+
+        .conteneur {
+            width: 92%;
+            max-width: 1350px;
+            margin: 35px auto;
+            animation: apparition .6s ease;
+        }
+
+        /* BIENVENUE */
+
+        .bienvenue {
+            margin-bottom: 30px;
+        }
+
+        .bienvenue h2 {
+            font-size: 29px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .bienvenue p {
+            color: var(--gris);
+            line-height: 1.6;
+        }
+
+        .ligne-or {
+            width: 90px;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                #ff1744,
+                #00b0ff,
+                #a855f7,
+                #00e676
+            );
+            background-size: 250% 250%;
+            animation: rainbow 5s ease infinite;
+            border-radius: 10px;
+            margin-top: 17px;
+            box-shadow: 0 0 12px rgba(0,180,255,.4);
+        }
+
+        /* STATISTIQUES */
+
+        .statistiques {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .statistique {
+            position: relative;
+            background:
+                linear-gradient(#111111, #111111) padding-box,
+                linear-gradient(
+                    120deg,
+                    #ff1744,
+                    #00b0ff,
+                    #a855f7,
+                    #00e676
+                ) border-box;
+            border: 1px solid transparent;
+            padding: 23px;
+            border-radius: 14px;
+            transition: .3s;
+            overflow: hidden;
+            animation: lumiere 8s infinite;
+        }
+
+        .statistique::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            top: -70px;
+            right: -60px;
+            background: rgba(255,255,255,.04);
+            border-radius: 50%;
+        }
+
+        .statistique:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 25px rgba(0,180,255,.18);
+        }
+
+        .statistique p {
+            color: #bbbbbb;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .statistique h3 {
+            font-size: 30px;
+            color: var(--or);
+            text-shadow: 0 0 12px rgba(214,173,96,.2);
+        }
+
+        .statistique .icone {
+            font-size: 27px;
+            margin-bottom: 13px;
+        }
+
+        .statistique small {
+            display: block;
+            color: #888;
+            margin-top: 9px;
+        }
+
+        .statistique.rouge {
+            border-left: 3px solid var(--rouge);
+        }
+
+        .statistique.vert {
+            border-left: 3px solid var(--vert);
+        }
+
+        .statistique.or {
+            border-left: 3px solid var(--or);
+        }
+
+        /* BOUTONS */
+
+        .actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .bouton {
+            display: inline-block;
+            padding: 14px 21px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .3s;
+            text-align: center;
+            font-size: 13px;
+            letter-spacing: .3px;
+        }
+
+        .bouton:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 18px rgba(0,180,255,.25);
+        }
+
+        .bouton-or {
+            background: var(--or);
+            color: #111;
+            box-shadow: 0 0 12px rgba(214,173,96,.15);
+        }
+
+        .bouton-or:hover {
+            background: #f0cb7e;
+            box-shadow: 0 0 20px rgba(214,173,96,.35);
+        }
+
+        .bouton-noir {
+            background: #191919;
+            color: white;
+            border-color: #444;
+        }
+
+        .bouton-noir:hover {
+            border-color: var(--bleu);
+        }
+
+        .bouton-avis {
+            background: #171717;
+            color: var(--rose);
+            border: 1px solid var(--rose);
+        }
+
+        .bouton-avis:hover {
+            box-shadow: 0 0 18px rgba(255,53,189,.3);
+        }
+
+        .compteur-avis {
+            display: inline-block;
+            background: var(--rouge);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            background: #171717;
+            color: #f5d98c;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--or);
+            border: 1px solid #42351e;
+            animation: apparition .4s ease;
+        }
+
+        /* STOCK */
+
+        .bloc-stock {
+            background: #101010;
+            color: white;
+            padding: 26px;
+            border-radius: 14px;
+            margin-bottom: 32px;
+            border: 1px solid transparent;
+            background-image:
+                linear-gradient(#101010, #101010),
+                linear-gradient(
+                    120deg,
+                    #ff1744,
+                    #00b0ff,
+                    #a855f7,
+                    #00e676
+                );
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 5px 25px rgba(0,0,0,.3);
+        }
+
+        .bloc-stock h2 {
+            color: var(--or);
+            margin-bottom: 22px;
+        }
+
+        .stock-resume {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+        }
+
+        .stock-info {
+            background: #1b1b1b;
+            padding: 19px;
+            border-radius: 9px;
+            border: 1px solid #303030;
+            transition: .3s;
+        }
+
+        .stock-info:hover {
+            border-color: var(--bleu);
+            transform: translateY(-3px);
+        }
+
+        .stock-info p {
+            color: #bbb;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stock-info strong {
+            color: var(--or);
+            font-size: 26px;
+        }
+
+        /* SECTION PRODUITS */
+
+        .section-produits {
+            background: #111111;
+            padding: 25px;
+            border-radius: 14px;
+            overflow-x: auto;
+            border: 1px solid #292929;
+            box-shadow: 0 5px 25px rgba(0,0,0,.25);
+        }
+
+        .titre-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .titre-section h2 {
+            color: var(--or);
+        }
+
+        .recherche {
+            width: 100%;
+            max-width: 350px;
+            padding: 13px 15px;
+            background: #1c1c1c;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .recherche::placeholder {
+            color: #888;
+        }
+
+        .recherche:focus {
+            border-color: var(--bleu);
+            box-shadow: 0 0 12px rgba(0,183,255,.18);
+        }
+
+        /* TABLEAU */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #292929;
+            text-align: left;
+        }
+
+        th {
+            background: #1c1c1c;
+            color: var(--or);
+            font-size: 13px;
+        }
+
+        td {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #1b1b1b;
+        }
+
+        .photo {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+
+        .sans-photo {
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* ACTIONS PRODUITS */
+
+        .modifier {
+            color: #111;
+            background: var(--or);
+            padding: 9px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .modifier:hover {
+            background: #f0cb7e;
+            box-shadow: 0 0 12px rgba(214,173,96,.3);
+        }
+
+        .supprimer {
+            background: #b42318;
+            color: white;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .supprimer:hover {
+            background: #e02b36;
+            box-shadow: 0 0 12px rgba(255,59,92,.3);
+        }
+
+        /* BADGES STOCK */
+
+        .badge-stock {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .stock-ok {
+            background: rgba(0,230,118,.12);
+            color: #00e676;
+            border: 1px solid rgba(0,230,118,.3);
+        }
+
+        .stock-faible {
+            background: rgba(255,193,7,.12);
+            color: #ffd166;
+            border: 1px solid rgba(255,193,7,.3);
+        }
+
+        .stock-epuise {
+            background: rgba(255,59,92,.12);
+            color: #ff647c;
+            border: 1px solid rgba(255,59,92,.3);
+        }
+
+        .aucun-resultat {
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+            display: none;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            margin-top: 35px;
+            border-top: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--or);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .conteneur {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            header h1 {
+                font-size: 16px;
+            }
+
+            .bienvenue h2 {
+                font-size: 23px;
+            }
+
+            .bouton {
+                width: 100%;
+            }
+
+            .titre-section {
+                align-items: stretch;
+            }
+
+            .recherche {
+                max-width: 100%;
+            }
+
+            .statistique h3 {
+                font-size: 26px;
+            }
+
+            .section-produits {
+                padding: 15px;
+            }
+
+            .bloc-stock {
+                padding: 18px;
+            }
+
+            .stock-info strong {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="rainbow-bar"></div>
+
+<header>
+    <h1>🌈 FALLOU GOLOBALE BUSNESS</h1>
+
+    <a href="{{ url_for('deconnexion') }}" class="deconnexion">
+        🚪 Déconnexion
+    </a>
+</header>
+
+<div class="rainbow-bar"></div>
+
+<main class="conteneur">
+
+    <section class="bienvenue">
+        <h2>Bonjour, administrateur 👋</h2>
+        <p>Bienvenue dans votre espace de gestion de la boutique.</p>
+        <div class="ligne-or"></div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for categorie, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% set stock = namespace(total=0, disponibles=0, faibles=0, epuises=0) %}
+
+    {% for produit in produits %}
+        {% set quantite = produit.stock|default(0, true)|int %}
+        {% set stock.total = stock.total + quantite %}
+
+        {% if quantite <= 0 %}
+            {% set stock.epuises = stock.epuises + 1 %}
+        {% elif quantite <= 5 %}
+            {% set stock.faibles = stock.faibles + 1 %}
+            {% set stock.disponibles = stock.disponibles + 1 %}
+        {% else %}
+            {% set stock.disponibles = stock.disponibles + 1 %}
+        {% endif %}
+    {% endfor %}
+
+    <!-- STATISTIQUES PRINCIPALES -->
+
+    <section class="statistiques">
+
+        <div class="statistique or">
+            <div class="icone">📦</div>
+            <p>Total des produits</p>
+            <h3>{{ nombre_produits }}</h3>
+            <small>Produits enregistrés</small>
+        </div>
+
+        <div class="statistique">
+            <div class="icone">🧾</div>
+            <p>Total des commandes</p>
+            <h3>{{ nombre_commandes }}</h3>
+            <small>Commandes reçues</small>
+        </div>
+
+        <div class="statistique vert">
+            <div class="icone">👥</div>
+            <p>Comptes clients</p>
+            <h3>{{ nombre_clients }}</h3>
+            <small>Clients enregistrés</small>
+        </div>
+
+        <div class="statistique">
+            <div class="icone">⭐</div>
+            <p>Avis reçus</p>
+            <h3>{{ nombre_avis }}</h3>
+            <small>Avis des clients</small>
+        </div>
+
+        <div class="statistique rouge">
+            <div class="icone">🔔</div>
+            <p>Avis en attente</p>
+            <h3>{{ nombre_avis_en_attente }}</h3>
+            <small>Avis à traiter</small>
+        </div>
+
+    </section>
+
+    <!-- RÉSUMÉ DU STOCK -->
+
+    <section class="bloc-stock">
+
+        <h2>📊 Résumé de votre stock</h2>
+
+        <div class="stock-resume">
+
+            <div class="stock-info">
+                <p>Quantité totale en stock</p>
+                <strong>{{ stock.total }}</strong>
+            </div>
+
+            <div class="stock-info">
+                <p>Produits disponibles</p>
+                <strong>{{ stock.disponibles }}</strong>
+            </div>
+
+            <div class="stock-info">
+                <p>Stock faible (5 ou moins)</p>
+                <strong>{{ stock.faibles }}</strong>
+            </div>
+
+            <div class="stock-info">
+                <p>Produits épuisés</p>
+                <strong>{{ stock.epuises }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BOUTONS DE GESTION -->
+
+    <section class="actions">
+
+        <a href="{{ url_for('ajouter_produit') }}" class="bouton bouton-or">
+            ➕ AJOUTER UN PRODUIT
+        </a>
+
+        <a href="{{ url_for('administration_commandes') }}" class="bouton bouton-or">
+            🧾 GESTION DES COMMANDES
+        </a>
+
+        <a href="{{ url_for('administration_avis') }}" class="bouton bouton-avis">
+            ⭐ GESTION DES AVIS
+
+            {% if nombre_avis_en_attente > 0 %}
+                <span class="compteur-avis">
+                    {{ nombre_avis_en_attente }}
+                </span>
+            {% endif %}
+        </a>
+
+        <a href="{{ url_for('statistiques_avancees') }}" class="bouton bouton-or">
+            📊 STATISTIQUES AVANCÉES
+        </a>
+
+        <a href="{{ url_for('accueil') }}" class="bouton bouton-noir">
+            🌐 VOIR LA BOUTIQUE
+        </a>
+
+    </section>
+
+    <!-- GESTION DES PRODUITS -->
+
+    <section class="section-produits">
+
+        <div class="titre-section">
+            <h2>📦 Gestion des produits</h2>
+
+            <input
+                type="search"
+                id="recherche-produit"
+                class="recherche"
+                placeholder="🔍 Rechercher un produit..."
+                oninput="rechercherProduits()"
+            >
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="liste-produits">
+
+                {% for produit in produits %}
+
+                {% set quantite = produit.stock|default(0, true)|int %}
+
+                <tr class="ligne-produit"
+                    data-recherche="{{ (produit.nom ~ ' ' ~ produit.categorie)|lower }}">
+
+                    <td>
+                        {% if produit.image %}
+                            <img
+                                src="{{ url_for('static', filename=produit.image) }}"
+                                class="photo"
+                                alt="{{ produit.nom }}"
+                            >
+                        {% else %}
+                            <span class="sans-photo">Sans photo</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ produit.nom }}</td>
+
+                    <td>{{ produit.categorie }}</td>
+
+                    <td>
+                        {{ "{:,.0f}".format(produit.prix).replace(",", " ") }} FCFA
+                    </td>
+
+                    <td>
+                        {% if quantite <= 0 %}
+                            <span class="badge-stock stock-epuise">
+                                Épuisé
+                            </span>
+                        {% elif quantite <= 5 %}
+                            <span class="badge-stock stock-faible">
+                                Faible : {{ quantite }}
+                            </span>
+                        {% else %}
+                            <span class="badge-stock stock-ok">
+                                Disponible : {{ quantite }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a
+                            href="{{ url_for('modifier_produit', produit_id=produit.id) }}"
+                            class="modifier"
+                        >
+                            ✏️ Modifier
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('supprimer_produit', produit_id=produit.id) }}"
+                            onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');"
+                        >
+                            <button type="submit" class="supprimer">
+                                🗑️ Supprimer
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">
+                        Aucun produit pour le moment.
+                        Cliquez sur « Ajouter un produit ».
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <p class="aucun-resultat" id="aucun-resultat">
+            Aucun produit ne correspond à votre recherche.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 <span>FALLOU GOLOBALE BUSNESS</span> - Administration
+</footer>
+
+<div class="rainbow-bar"></div>
+
+<script>
+    function rechercherProduits() {
+
+        const recherche = document
+            .getElementById("recherche-produit")
+            .value
+            .toLowerCase()
+            .trim();
+
+        const lignes = document.querySelectorAll(".ligne-produit");
+
+        let resultat = 0;
+
+        lignes.forEach(ligne => {
+
+            const texte = ligne.dataset.recherche || "";
+
+            if (texte.includes(recherche)) {
+                ligne.style.display = "";
+                resultat++;
+            } else {
+                ligne.style.display = "none";
+            }
+
+        });
+
+        const message = document.getElementById("aucun-resultat");
+
+        if (lignes.length > 0 && resultat === 0) {
+            message.style.display = "block";
+        } else {
+            message.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>

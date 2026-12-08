@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Gestion des avis | FALLOU GOLOBALE BUSNESS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #171717;
+            border-bottom: 1px solid #d6ad60;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #d6ad60;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        header a {
+            color: #d6ad60;
+            text-decoration: none;
+            border: 1px solid #d6ad60;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        header a:hover {
+            background: #d6ad60;
+            color: #111;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            color: #d6ad60;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .description {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .statistique {
+            background: #1c1c1c;
+            border: 1px solid #d6ad60;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .statistique strong {
+            display: block;
+            color: #d6ad60;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .message {
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #222;
+            border-left: 4px solid #d6ad60;
+        }
+
+        .liste-avis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .avis {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .avis:hover {
+            border-color: #d6ad60;
+        }
+
+        .produit {
+            color: #d6ad60;
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .nom {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .telephone, .date {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .etoiles {
+            color: #d6ad60;
+            font-size: 22px;
+            margin: 12px 0;
+            letter-spacing: 2px;
+        }
+
+        .commentaire {
+            color: #ddd;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            margin-bottom: 18px;
+        }
+
+        .statut {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #333;
+            color: #fff;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .en-attente {
+            color: #ffd27a;
+            border: 1px solid #ffd27a;
+        }
+
+        .publie {
+            color: #75d99b;
+            border: 1px solid #75d99b;
+        }
+
+        .refuse {
+            color: #ff8585;
+            border: 1px solid #ff8585;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .valider {
+            background: #248b50;
+            color: white;
+        }
+
+        .refuser {
+            background: #a66a19;
+            color: white;
+        }
+
+        .supprimer {
+            background: #a52d2d;
+            color: white;
+        }
+
+        button:hover {
+            opacity: .8;
+        }
+
+        .vide {
+            background: #1c1c1c;
+            padding: 30px;
+            text-align: center;
+            color: #aaa;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            main {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FALLOU GOLOBALE BUSNESS</div>
+
+    <a href="{{ url_for('administration') }}">
+        ← Retour à l'administration
+    </a>
+</header>
+
+<main>
+
+    <h1>Gestion des avis clients</h1>
+
+    <p class="description">
+        Consulte les commentaires, contrôle les avis et décide
+        lesquels seront visibles sur ta boutique.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for categorie, message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="statistique">
+        <span>AVIS EN ATTENTE DE VALIDATION</span>
+        <strong>{{ nombre_en_attente }}</strong>
+    </div>
+
+    {% if avis %}
+
+        <div class="liste-avis">
+
+            {% for commentaire in avis %}
+
+                <article class="avis">
+
+                    <div class="produit">
+                        {{ commentaire.nom_produit or "Produit supprimé" }}
+                    </div>
+
+                    <div class="nom">
+                        {{ commentaire.nom_client }}
+                    </div>
+
+                    {% if commentaire.telephone_client %}
+                        <div class="telephone">
+                            Téléphone : {{ commentaire.telephone_client }}
+                        </div>
+                    {% endif %}
+
+                    <div class="etoiles">
+                        {% for etoile in range(1, 6) %}
+                            {% if etoile <= commentaire.note %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <p class="commentaire">
+                        {{ commentaire.commentaire }}
+                    </p>
+
+                    <span class="statut
+                        {% if commentaire.statut == 'Publié' %}
+                            publie
+                        {% elif commentaire.statut == 'Refusé' %}
+                            refuse
+                        {% else %}
+                            en-attente
+                        {% endif %}
+                    ">
+                        {{ commentaire.statut }}
+                    </span>
+
+                    <div class="date">
+                        Date : {{ commentaire.date_creation }}
+                    </div>
+
+                    <div class="actions">
+
+                        {% if commentaire.statut != 'Publié' %}
+                            <form method="POST"
+                                  action="{{ url_for('valider_avis', avis_id=commentaire.id) }}"
+                                  onsubmit="return confirm('Publier cet avis sur la boutique ?');">
+
+                                <button type="submit" class="valider">
+                                    Publier
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        {% if commentaire.statut != 'Refusé' %}
+                            <form method="POST"
+                                  action="{{ url_for('refuser_avis', avis_id=commentaire.id) }}"
+                                  onsubmit="return confirm('Refuser cet avis ?');">
+
+                                <button type="submit" class="refuser">
+                                    Refuser
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{{ url_for('supprimer_avis', avis_id=commentaire.id) }}"
+                              onsubmit="return confirm('Supprimer définitivement cet avis ?');">
+
+                            <button type="submit" class="supprimer">
+                                Supprimer
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="vide">
+            Aucun avis client pour le moment.
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 FALLOU GOLOBALE BUSNESS — Administration
+</footer>
+
+</body>
+</html>

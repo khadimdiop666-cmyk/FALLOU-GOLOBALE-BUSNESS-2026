@@ -1,0 +1,16 @@
+# Environnement virtuel et cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Base de données locale (contient tes vraies commandes / données de test)
+*.db
+*.sqlite3
+
+# Fichiers système Windows
+Thumbs.db
+Desktop.ini

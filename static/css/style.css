@@ -1,0 +1,295 @@
+
+/* =========================================
+   FALLOU GOLOBALE BUSNESS
+   DESIGN RAINBOW NEON - EXEMPLE 2
+========================================= */
+
+:root {
+    --noir: #080808;
+    --noir-card: #111111;
+    --blanc: #ffffff;
+    --gris: #aaaaaa;
+    --or: #D6AD60;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--noir);
+    color: var(--blanc);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* VAGUES RAINBOW NEON */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(255, 0, 80, 0.18), transparent 35%),
+        radial-gradient(ellipse at 85% 25%, rgba(0, 100, 255, 0.20), transparent 35%),
+        radial-gradient(ellipse at 50% 80%, rgba(160, 0, 255, 0.20), transparent 35%),
+        radial-gradient(ellipse at 20% 85%, rgba(0, 255, 120, 0.13), transparent 30%),
+        radial-gradient(ellipse at 90% 85%, rgba(255, 0, 180, 0.15), transparent 30%);
+    filter: blur(45px);
+    animation: rainbowVagues 18s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.12;
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255, 0, 80, 0.12),
+        rgba(0, 100, 255, 0.12),
+        rgba(160, 0, 255, 0.12),
+        rgba(0, 255, 120, 0.12),
+        rgba(255, 0, 180, 0.12),
+        transparent 80%
+    );
+    background-size: 300% 300%;
+    animation: rainbowFond 22s linear infinite;
+}
+
+@keyframes rainbowVagues {
+    0% {
+        transform: translate(-5%, -3%) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translate(5%, 4%) rotate(8deg) scale(1.1);
+    }
+    100% {
+        transform: translate(-3%, 6%) rotate(-8deg) scale(1.05);
+    }
+}
+
+@keyframes rainbowFond {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+/* LIENS ET TITRES */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    color: var(--blanc);
+    line-height: 1.3;
+}
+
+p {
+    line-height: 1.7;
+}
+
+/* BOUTONS */
+
+button,
+.btn {
+    display: inline-block;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(110deg, #ff1744, #8a2be2, #0066ff);
+    background-size: 200% 200%;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    animation: boutonNeon 8s linear infinite;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 12px rgba(255, 0, 100, 0.5),
+        0 0 22px rgba(0, 100, 255, 0.35);
+}
+
+@keyframes boutonNeon {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* CARTES PRODUITS */
+
+.produit,
+.product-card,
+.carte-produit {
+    position: relative;
+    overflow: hidden;
+    background: rgba(17, 17, 17, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produit::before,
+.product-card::before,
+.carte-produit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+        120deg,
+        #ff1744,
+        #0066ff,
+        #9b30ff,
+        #00e676,
+        #ff1493,
+        #ff1744
+    );
+    background-size: 300% 300%;
+    animation: bordureRainbow 9s linear infinite;
+    pointer-events: none;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.produit:hover,
+.product-card:hover,
+.carte-produit:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 0 14px rgba(0, 100, 255, 0.20),
+        0 0 25px rgba(255, 0, 150, 0.15);
+}
+
+@keyframes bordureRainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+/* IMAGES PRODUITS */
+
+.produit img,
+.product-card img,
+.carte-produit img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.produit:hover img,
+.product-card:hover img,
+.carte-produit:hover img {
+    transform: scale(1.04);
+}
+
+/* CHAMPS DE FORMULAIRE */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    background: #151515;
+    color: white;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #8a2be2;
+    box-shadow: 0 0 10px rgba(138, 43, 226, 0.35);
+}
+
+/* SECTIONS */
+
+section {
+    position: relative;
+    z-index: 1;
+}
+
+/* CONTENEURS */
+
+.container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+/* EN-TÊTE */
+
+header {
+    position: relative;
+    z-index: 10;
+    background: rgba(8, 8, 8, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+}
+
+/* PIED DE PAGE */
+
+footer {
+    position: relative;
+    background: rgba(5, 5, 5, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cccccc;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+/* ANIMATION ACCESSIBLE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ADAPTATION MOBILE */
+
+@media (max-width: 768px) {
+    .container {
+        width: 94%;
+    }
+
+    button,
+    .btn {
+        padding: 11px 15px;
+    }
+}

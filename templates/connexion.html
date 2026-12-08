@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin - FALLOU GOLOBALE BUSNESS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        .connexion {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 30px;
+            background: #1b1b1b;
+            border: 1px solid #D6AD60;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(214,173,96,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #D6AD60;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .sous-titre {
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #D6AD60;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #555;
+            border-radius: 7px;
+            background: #111;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #D6AD60;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #D6AD60;
+            color: #111;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #f0cc83;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            background: #333;
+            color: #f0cc83;
+            font-size: 14px;
+        }
+
+        .retour {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #D6AD60;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="connexion">
+
+        <h1>FALLOU GOLOBALE BUSNESS</h1>
+
+        <p class="sous-titre">
+            ESPACE ADMINISTRATEUR
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Nom d'utilisateur</label>
+
+            <input
+                type="text"
+                name="nom_utilisateur"
+                placeholder="Votre identifiant"
+                required
+                autocomplete="username"
+            >
+
+            <label>Mot de passe</label>
+
+            <input
+                type="password"
+                name="mot_de_passe"
+                placeholder="Votre mot de passe"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">
+                SE CONNECTER
+            </button>
+
+        </form>
+
+        <a href="/" class="retour">
+            ← Retour à la boutique
+        </a>
+
+    </div>
+
+</body>
+</html>

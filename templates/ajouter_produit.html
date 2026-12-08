@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un produit - FALLOU GOLOBALE BUSNESS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f3ef;
+            padding: 25px 15px;
+            color: #222;
+        }
+
+        .conteneur {
+            max-width: 750px;
+            margin: 25px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #111;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .sous-titre {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #D6AD60;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .information {
+            background: #fff8e9;
+            border-left: 4px solid #D6AD60;
+            padding: 13px;
+            margin-bottom: 22px;
+            color: #66502a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .photos-information {
+            color: #777;
+            font-size: 13px;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
+        .apercu-photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .apercu-photos img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            display: none;
+        }
+
+        .apercu-video {
+            margin-bottom: 22px;
+            display: none;
+        }
+
+        .apercu-video video {
+            width: 100%;
+            max-height: 350px;
+            background: #111;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .bouton {
+            width: 100%;
+            padding: 15px;
+            background: #D6AD60;
+            color: #111;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .bouton:hover {
+            background: #edc77d;
+        }
+
+        .retour {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            background: #fff0ed;
+            color: #a12b1d;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .conteneur {
+                padding: 22px 16px;
+            }
+
+            .apercu-photos img {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="conteneur">
+
+    <h1>AJOUTER UN PRODUIT</h1>
+
+    <p class="sous-titre">
+        FALLOU GOLOBALE BUSNESS
+    </p>
+
+    <div class="information">
+        Remplissez les informations de votre nouvel article.
+        Les prix sont indiqués en FCFA.
+        Vous pouvez ajouter jusqu'à 3 photos et une vidéo par produit.
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data" id="formProduit">
+
+        <label>Nom du produit *</label>
+        <input
+            type="text"
+            name="nom"
+            placeholder="Exemple : Robe élégante"
+            required
+        >
+
+        <label>Description du produit</label>
+        <textarea
+            name="description"
+            placeholder="Décrivez votre article..."
+        ></textarea>
+
+        <label>Catégorie *</label>
+        <select name="categorie" required>
+            <option value="">Choisir une catégorie</option>
+
+            {% for categorie in categories %}
+                <option value="{{ categorie }}">
+                    {{ categorie }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Prix de vente (FCFA) *</label>
+        <input
+            type="number"
+            name="prix"
+            min="1"
+            placeholder="Exemple : 15000"
+            required
+        >
+
+        <label>Stock disponible *</label>
+        <input
+            type="number"
+            name="stock"
+            min="0"
+            value="0"
+            required
+        >
+
+        <label>Tailles disponibles</label>
+        <input
+            type="text"
+            name="tailles"
+            placeholder="Exemple : S, M, L, XL, XXL"
+        >
+
+        <label>Couleurs disponibles</label>
+        <input
+            type="text"
+            name="couleurs"
+            placeholder="Exemple : Noir, blanc, rouge"
+        >
+
+        <label>Promotion en pourcentage (%)</label>
+        <input
+            type="number"
+            name="promotion"
+            min="0"
+            max="100"
+            value="0"
+        >
+
+        <label>Photos du produit (maximum 3)</label>
+
+        <input
+            type="file"
+            name="images"
+            id="images"
+            accept=".jpg,.jpeg,.png,.webp"
+            multiple
+        >
+
+        <p class="photos-information">
+            Formats acceptés : JPG, JPEG, PNG et WEBP.
+            Tu peux sélectionner 1, 2 ou 3 photos.
+        </p>
+
+        <div class="apercu-photos" id="apercuPhotos">
+            <img id="photo1" alt="Aperçu photo 1">
+            <img id="photo2" alt="Aperçu photo 2">
+            <img id="photo3" alt="Aperçu photo 3">
+        </div>
+
+        <label>Vidéo du produit (facultatif)</label>
+
+        <input
+            type="file"
+            name="video"
+            id="video"
+            accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg"
+        >
+
+        <p class="photos-information">
+            Formats acceptés : MP4, WEBM et OGG.
+            Taille maximale : 80 Mo. Une seule vidéo par produit.
+        </p>
+
+        <div class="apercu-video" id="conteneurApercuVideo">
+            <video
+                id="videoApercu"
+                controls
+                playsinline
+                preload="metadata"
+            >
+                Votre navigateur ne prend pas en charge la vidéo.
+            </video>
+        </div>
+
+        <button type="submit" class="bouton">
+            ENREGISTRER LE PRODUIT
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('administration') }}" class="retour">
+        ← Retour au tableau de bord
+    </a>
+
+</div>
+
+<script>
+    const champPhotos = document.getElementById("images");
+    const champVideo = document.getElementById("video");
+    const formulaire = document.getElementById("formProduit");
+
+    const apercus = [
+        document.getElementById("photo1"),
+        document.getElementById("photo2"),
+        document.getElementById("photo3")
+    ];
+
+    const conteneurApercuVideo = document.getElementById("conteneurApercuVideo");
+    const videoApercu = document.getElementById("videoApercu");
+
+    const TAILLE_MAX_VIDEO = 80 * 1024 * 1024;
+
+    // APERÇU DES PHOTOS
+
+    champPhotos.addEventListener("change", function () {
+
+        const fichiers = Array.from(this.files);
+
+        apercus.forEach(photo => {
+            photo.src = "";
+            photo.style.display = "none";
+        });
+
+        if (fichiers.length > 3) {
+            alert("Tu peux sélectionner maximum 3 photos.");
+            this.value = "";
+            return;
+        }
+
+        for (let i = 0; i < fichiers.length; i++) {
+
+            const fichier = fichiers[i];
+
+            if (!fichier.type.startsWith("image/")) {
+                alert("Veuillez sélectionner uniquement des images.");
+                this.value = "";
+                apercus.forEach(photo => photo.style.display = "none");
+                return;
+            }
+
+            const lecteur = new FileReader();
+
+            lecteur.onload = function (e) {
+                apercus[i].src = e.target.result;
+                apercus[i].style.display = "block";
+            };
+
+            lecteur.readAsDataURL(fichier);
+        }
+    });
+
+    // APERÇU DE LA VIDÉO
+
+    champVideo.addEventListener("change", function () {
+
+        const fichier = this.files[0];
+
+        videoApercu.pause();
+        videoApercu.removeAttribute("src");
+        videoApercu.load();
+
+        conteneurApercuVideo.style.display = "none";
+
+        if (!fichier) {
+            return;
+        }
+
+        const extensionsAutorisees = ["mp4", "webm", "ogg"];
+        const extension = fichier.name.split(".").pop().toLowerCase();
+
+        if (!extensionsAutorisees.includes(extension)) {
+            alert("Format vidéo non accepté. Utilise MP4, WEBM ou OGG.");
+            this.value = "";
+            return;
+        }
+
+        if (fichier.size > TAILLE_MAX_VIDEO) {
+            alert("La vidéo ne doit pas dépasser 80 Mo.");
+            this.value = "";
+            return;
+        }
+
+        const urlVideo = URL.createObjectURL(fichier);
+
+        videoApercu.src = urlVideo;
+        conteneurApercuVideo.style.display = "block";
+    });
+
+    // VÉRIFICATION AVANT ENREGISTREMENT
+
+    formulaire.addEventListener("submit", function (e) {
+
+        if (champPhotos.files.length > 3) {
+            e.preventDefault();
+            alert("Maximum 3 photos autorisées.");
+            return;
+        }
+
+        if (champVideo.files.length > 0) {
+
+            const fichier = champVideo.files[0];
+
+            if (fichier.size > TAILLE_MAX_VIDEO) {
+                e.preventDefault();
+                alert("La vidéo ne doit pas dépasser 80 Mo.");
+                return;
+            }
+        }
+
+    });
+</script>
+
+</body>
+</html>
